@@ -59,6 +59,7 @@ input[type="password"], input[type="text"], input[type="file"] { width: 100%; bo
 .job-logs li { margin: 3px 0; overflow-wrap: anywhere; }
 
 .community-modal { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 20px; background: rgb(24 33 43 / 0.72); }
+.community-modal[hidden] { display: none; }
 .community-dialog { position: relative; width: min(100%, 420px); max-height: calc(100vh - 40px); overflow: auto; padding: 28px 24px 24px; border: 1px solid #c7d0d9; border-radius: 8px; background: #fff; text-align: center; }
 .community-dialog h2 { margin: 0 36px 8px 0; color: #18212b; }
 .community-name { margin: 0 0 16px; color: #146b57; font-weight: 700; }

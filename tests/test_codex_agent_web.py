@@ -481,6 +481,10 @@ class StaticAssetTests(unittest.TestCase):
         self.assertIn("lastFocusedElement.isConnected", script)
         self.assertIn(".community-modal-open { overflow: hidden; }", css)
 
+    def test_community_modal_hidden_attribute_removes_overlay(self):
+        css = self.read_asset("styles.css")
+        self.assertIn(".community-modal[hidden] { display: none; }", css)
+
     def test_script_handles_local_json_reveal_and_job_lifecycle_without_browser_storage_or_cache_apis(self):
         script = self.read_asset("app.js")
         self.assertIn("FileReader", script)
