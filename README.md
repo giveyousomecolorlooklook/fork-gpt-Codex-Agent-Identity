@@ -2,6 +2,10 @@
 
 本地 Codex Agent Identity 注册工具，提供命令行和仅监听 `127.0.0.1` 的 Web UI。
 
+<p align="center">
+  <img src="codex_agent_static/community-qr.png" alt="小脑虎 GPT 技术交流群二维码" width="316" />
+</p>
+
 ## 启动 Web UI
 
 ```bash
