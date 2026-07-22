@@ -197,7 +197,7 @@ class CliTests(unittest.TestCase):
             exit_code = codex_agent.main(["--web"])
 
         self.assertEqual(exit_code, 0)
-        serve.assert_called_once_with(host="127.0.0.1", port=8765)
+        serve.assert_called_once_with(host="127.0.0.1", port=8766)
 
     def test_web_passes_custom_port_to_server(self):
         serve = MagicMock()
@@ -237,9 +237,10 @@ class CliTests(unittest.TestCase):
             exit_code = codex_agent.main(["--web", "--token", "not-a-jwt"])
 
         self.assertEqual(exit_code, 0)
-        serve.assert_called_once_with(host="127.0.0.1", port=8765)
+        serve.assert_called_once_with(host="127.0.0.1", port=8766)
         create_identity.assert_not_called()
 
 
 if __name__ == "__main__":
     unittest.main()
+

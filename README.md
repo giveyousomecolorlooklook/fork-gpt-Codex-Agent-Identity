@@ -12,7 +12,7 @@
 python3 codex_agent.py --web
 ```
 
-浏览器打开 `http://127.0.0.1:8765/`。Web 流程只在内存中处理凭证，成功后提供一次性 `auth.json` 下载，不会写入 `~/.codex`。
+浏览器打开 `http://127.0.0.1:8766/`。Web 流程只在内存中处理凭证，成功后提供一次性 `auth.json` 下载，不会写入 `~/.codex`。
 
 ## 命令行
 
@@ -28,3 +28,4 @@ python3 -m unittest discover -s tests -v
 ```
 
 依赖见 `requirements.txt`。请勿提交 `auth.json` 或任何真实 session token。
+

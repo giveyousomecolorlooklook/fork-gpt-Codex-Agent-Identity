@@ -477,7 +477,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--no-verify", action="store_true", help="跳过 task 注册验证")
     parser.add_argument("--web", action="store_true", help="启动本地 Web 界面")
     parser.add_argument("--host", type=loopback_host, default="127.0.0.1", help="绑定地址 (仅限 127.0.0.1)")
-    parser.add_argument("--port", type=valid_port, default=8765, help="绑定端口 (默认: 8765)")
+    parser.add_argument("--port", type=valid_port, default=8766, help="绑定端口 (默认: 8766)")
     args = parser.parse_args(argv)
 
     if args.web:
@@ -531,3 +531,4 @@ def main(argv: Sequence[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

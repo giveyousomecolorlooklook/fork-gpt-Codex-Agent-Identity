@@ -411,7 +411,7 @@ class HttpContractTests(unittest.TestCase):
         with patch.object(codex_agent_web, "create_server", return_value=server), patch.object(
             codex_agent_web.webbrowser, "open"
         ) as open_browser:
-            codex_agent_web.serve(host="127.0.0.1", port=8765)
+            codex_agent_web.serve(host="127.0.0.1", port=8766)
 
         open_browser.assert_called_once_with("http://127.0.0.1:49152/")
         server.serve_forever.assert_called_once_with()
@@ -528,3 +528,4 @@ class StaticAssetTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

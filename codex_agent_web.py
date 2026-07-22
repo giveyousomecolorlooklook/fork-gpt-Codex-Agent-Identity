@@ -415,7 +415,7 @@ def _validate_host(host: str) -> None:
 
 def create_server(
     host: str = "127.0.0.1",
-    port: int = 8765,
+    port: int = 8766,
     *,
     manager: JobManager | None = None,
     static_dir: Path = STATIC_DIR,
@@ -424,7 +424,7 @@ def create_server(
     return ThreadingHTTPServer((host, port), make_handler(manager or JobManager(), static_dir))
 
 
-def serve(host: str = "127.0.0.1", port: int = 8765, *, open_browser: bool = True) -> None:
+def serve(host: str = "127.0.0.1", port: int = 8766, *, open_browser: bool = True) -> None:
     server = create_server(host, port)
     try:
         if open_browser:
@@ -432,3 +432,4 @@ def serve(host: str = "127.0.0.1", port: int = 8765, *, open_browser: bool = Tru
         server.serve_forever()
     finally:
         server.server_close()
+
