@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Agent Identity</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width">
+      <p class="eyebrow">Local registration</p>
+      <h1>Codex Agent Identity</h1>
+    </div>
+  </header>
+  <main class="page-width workspace">
+    <section class="credential-panel" aria-labelledby="credential-heading">
+      <h2 id="credential-heading">Session credential</h2>
+      <form id="identity-form" novalidate>
+        <div class="field-group">
+          <label for="access-token">ChatGPT session JWT</label>
+          <p class="field-help" id="token-help">Pasted only for this local registration request.</p>
+          <div class="token-control">
+            <input id="access-token" name="access-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="token-help token-error">
+            <button id="reveal-token" class="icon-button" type="button" aria-label="Show token" aria-pressed="false" title="Show token">Show</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="session-file">Or choose a session JSON file</label>
+          <input id="session-file" name="session-file" type="file" accept="application/json,.json" aria-describedby="file-help file-error">
+          <p class="field-help" id="file-help">Read locally. The file itself is never uploaded.</p>
+        </div>
+        <p id="token-error" class="form-error" role="alert" hidden></p>
+        <p id="file-error" class="form-error" role="alert" hidden></p>
+        <label class="check-control" for="verify-task">
+          <input id="verify-task" name="verify-task" type="checkbox" checked>
+          <span>Verify task after registration</span>
+        </label>
+        <button id="submit-job" class="primary-action" type="submit">Create identity</button>
+      </form>
+    </section>
+    <section class="progress-panel" aria-labelledby="progress-heading">
+      <div class="panel-heading">
+        <h2 id="progress-heading">Registration progress</h2>
+        <p id="status-text" class="status-text" aria-live="polite">Ready to start.</p>
+      </div>
+      <ol class="steps" aria-label="Registration steps">
+        <li class="step-row" data-step="1"><span class="step-number">1</span><span class="step-title">Validate session</span><span class="step-state">Pending</span></li>
+        <li class="step-row" data-step="2"><span class="step-number">2</span><span class="step-title">Generate key pair</span><span class="step-state">Pending</span></li>
+        <li class="step-row" data-step="3"><span class="step-number">3</span><span class="step-title">Register agent</span><span class="step-state">Pending</span></li>
+        <li class="step-row" data-step="4"><span class="step-number">4</span><span class="step-title">Verify task</span><span class="step-state">Pending</span></li>
+        <li class="step-row" data-step="5"><span class="step-number">5</span><span class="step-title">Prepare auth.json</span><span class="step-state">Pending</span></li>
+      </ol>
+      <div id="download-area" class="download-area"></div>
+      <section class="logs-panel" aria-labelledby="logs-heading">
+        <h3 id="logs-heading">Activity</h3>
+        <ul id="job-logs" class="job-logs" aria-live="polite"></ul>
+      </section>
+    </section>
+  </main>
+  <div id="community-modal" class="community-modal" hidden>
+    <section class="community-dialog" role="dialog" aria-modal="true" aria-labelledby="community-modal-title" aria-describedby="community-modal-copy">
+      <button class="community-close" type="button" aria-label="关闭弹窗" data-community-modal-close>关闭</button>
+      <h2 id="community-modal-title">加入交流社群</h2>
+      <p class="community-name">小助手 GPT 技术交流群</p>
+      <img class="community-qr" src="/community-qr.png" alt="小助手 GPT 技术交流群二维码" width="375" height="392">
+      <p id="community-modal-copy">扫码二维码，加入群聊</p>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
